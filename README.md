@@ -23,11 +23,30 @@ This repository provides:
 
 ## Features
 
-The MCP Component Library Server implements three primary tools:
+The MCP Component Library Server implements 11 powerful tools to help you work with your component library:
+
+### Core Tools
 
 - **list-components**: Get a list of all components in your component library
 - **get-component-details**: Retrieve detailed information about a specific component (props, events, slots)
 - **generate-component-recipe**: Generate usage examples and code snippets based on what you want to build
+
+### Discovery Tools
+
+- **search-components**: Search for components by keyword in their name, description, props, or events
+- **find-components-with-prop**: Find all components that have a specific property (e.g., "disabled", "value")
+- **find-components-with-event**: Find all components that emit a specific event (e.g., "click", "change")
+
+### Analysis Tools
+
+- **compare-components**: Compare two components side-by-side to see their differences
+- **get-component-dependencies**: Show dependencies and dependents for a component
+- **get-all-props**: List all unique property names across the entire component library
+- **get-all-events**: List all unique event names across the entire component library
+
+### Documentation Tools
+
+- **generate-component-docs-markdown**: Export component documentation as formatted markdown
 
 Once connected, Claude can:
 
@@ -35,6 +54,10 @@ Once connected, Claude can:
 - Explain how to use specific components
 - Show you all the props, events, and slots for any component
 - Generate code examples and recipes for common UI patterns
+- Help you find the right component for your needs
+- Compare similar components to choose the best one
+- Understand component relationships and dependencies
+- Export documentation in markdown format
 
 ## Quick Start
 
@@ -96,10 +119,29 @@ Once connected, Claude can:
 
 Try asking Claude these questions:
 
+**Basic Queries:**
+
 - "What components does my component library have?"
 - "Show me details about [component-name]"
 - "Give me a recipe for a login form using my components"
 - "How do I use [property] on [component]?"
+
+**Discovery Queries:**
+
+- "Search for components related to forms"
+- "Which components have a 'disabled' property?"
+- "What components emit a 'click' event?"
+
+**Analysis Queries:**
+
+- "Compare [component-1] and [component-2]"
+- "What are the dependencies for [component-name]?"
+- "Show me all the common properties across the library"
+- "What events can components emit?"
+
+**Documentation Queries:**
+
+- "Generate markdown documentation for [component-name]"
 
 ## Project Structure
 
@@ -143,11 +185,17 @@ To adapt this template for your own design system:
 
 ## Available Tools
 
-### `list-components`
+### Core Tools
+
+#### `list-components`
 
 Lists all available components in your design system with brief descriptions.
 
-### `get-component-details`
+**Parameters:** None
+
+**Example:** "What components are available in my library?"
+
+#### `get-component-details`
 
 Get detailed documentation for a specific component including:
 
@@ -156,9 +204,104 @@ Get detailed documentation for a specific component including:
 - Slots
 - Usage documentation
 
-### `generate-component-recipe`
+**Parameters:**
+
+- `tag` (string): The component tag name (e.g., "my-button")
+
+**Example:** "Show me details about my-button"
+
+#### `generate-component-recipe`
 
 Generate code examples and implementation suggestions based on what you want to build. Claude will analyze your available components and suggest how to combine them.
+
+**Parameters:**
+
+- `description` (string): Description of what you want to build
+
+**Example:** "Give me a recipe for a login form"
+
+### Discovery Tools
+
+#### `search-components`
+
+Search for components by keyword in their name, description, props, or events.
+
+**Parameters:**
+
+- `query` (string): Search query (e.g., "button", "form", "input")
+
+**Example:** "Search for all input-related components"
+
+#### `find-components-with-prop`
+
+Find all components that have a specific property.
+
+**Parameters:**
+
+- `propName` (string): Property name to search for (e.g., "disabled", "value")
+
+**Example:** "Which components have a 'disabled' property?"
+
+#### `find-components-with-event`
+
+Find all components that emit a specific event.
+
+**Parameters:**
+
+- `eventName` (string): Event name to search for (e.g., "click", "change")
+
+**Example:** "Which components emit a 'change' event?"
+
+### Analysis Tools
+
+#### `compare-components`
+
+Compare two components side-by-side to see their differences in props, events, and slots.
+
+**Parameters:**
+
+- `component1` (string): First component tag name
+- `component2` (string): Second component tag name
+
+**Example:** "Compare my-button and my-icon-button"
+
+#### `get-component-dependencies`
+
+Show dependencies (components this uses) and dependents (components that use this) for a component.
+
+**Parameters:**
+
+- `tag` (string): Component tag name
+
+**Example:** "What are the dependencies for my-card?"
+
+#### `get-all-props`
+
+List all unique property names across the entire component library, sorted by usage frequency.
+
+**Parameters:** None
+
+**Example:** "What are all the common properties across my components?"
+
+#### `get-all-events`
+
+List all unique event names across the entire component library, sorted by usage frequency.
+
+**Parameters:** None
+
+**Example:** "What are all the events my components can emit?"
+
+### Documentation Tools
+
+#### `generate-component-docs-markdown`
+
+Export component documentation as formatted markdown that you can copy to your documentation site.
+
+**Parameters:**
+
+- `tag` (string): Component tag name
+
+**Example:** "Generate markdown docs for my-button"
 
 ## Troubleshooting
 
