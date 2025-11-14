@@ -1,0 +1,7 @@
+node_modules
+build
+.DS_Store
+
+# Ignore component documentation files (keep only README)
+component-docs/*
+!component-docs/README.md

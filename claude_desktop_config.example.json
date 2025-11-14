@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "my-component-library": {
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-ds-server/build/index.js"]
+    }
+  }
+}
