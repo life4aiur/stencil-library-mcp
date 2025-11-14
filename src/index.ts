@@ -12,7 +12,7 @@ const __dirname = dirname(__filename);
 
 // Create server instance
 const server = new McpServer({
-  name: "stencil-component-library",
+  name: "stencil-library",
   version: "1.0.0",
   capabilities: {
     resources: {},
